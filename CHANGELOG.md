@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.36](https://github.com/appium/VodQAReactNative/compare/v1.2.35...v1.2.36) (2026-12-03)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @appium/semantic-release-config ([#207](https://github.com/appium/VodQAReactNative/issues/207)) ([9b57a84](https://github.com/appium/VodQAReactNative/commit/9b57a84037556133bb596a350122c0d2349a31b7))
+* **deps-dev:** bump @babel/preset-env from 7.29.7 to 7.29.14 ([#201](https://github.com/appium/VodQAReactNative/issues/201)) ([2508ee7](https://github.com/appium/VodQAReactNative/commit/2508ee70d91ac87c901a3af7e54cd2a96272e4fa))
+* **deps-dev:** bump @react-native-community/cli from 20.2.0 to 21.0.0 ([#199](https://github.com/appium/VodQAReactNative/issues/199)) ([284dca4](https://github.com/appium/VodQAReactNative/commit/284dca4271808707941f295b90d1815b7b03e2e3))
+* **deps:** bump @react-native-picker/picker from 2.11.4 to 2.11.5 ([#204](https://github.com/appium/VodQAReactNative/issues/204)) ([27ffd66](https://github.com/appium/VodQAReactNative/commit/27ffd6672fd118e1269805a010501efd57d1502c))
+* **deps:** bump @react-navigation/stack from 7.12.1 to 7.12.2 ([#206](https://github.com/appium/VodQAReactNative/issues/206)) ([4aa1c2c](https://github.com/appium/VodQAReactNative/commit/4aa1c2c789af0a75b2a6ce2305f2fb5ec12dfa53))
+* **deps:** bump addressable from 2.9.0 to 2.10.0 ([#208](https://github.com/appium/VodQAReactNative/issues/208)) ([a0ce1f9](https://github.com/appium/VodQAReactNative/commit/a0ce1f938d0e1e29153b530ac490467e110135ab))
+* **deps:** bump fast-xml-parser from 5.11.2 to 5.12.0 ([#197](https://github.com/appium/VodQAReactNative/issues/197)) ([5fc3f59](https://github.com/appium/VodQAReactNative/commit/5fc3f59e925422855da9cd90ec0be2c59a068c0f))
+
 ## [1.2.35](https://github.com/appium/VodQAReactNative/compare/v1.2.34...v1.2.35) (2026-11-09)
 
 ### Miscellaneous Chores
