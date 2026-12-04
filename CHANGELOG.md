@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.38](https://github.com/appium/VodQAReactNative/compare/v1.2.37...v1.2.38) (2026-12-04)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @react-native-community/cli-platform-ios ([#203](https://github.com/appium/VodQAReactNative/issues/203)) ([5396277](https://github.com/appium/VodQAReactNative/commit/53962772ccf836cc2ce9d473bd58d9c023c533ff))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([#210](https://github.com/appium/VodQAReactNative/issues/210)) ([ab70bc2](https://github.com/appium/VodQAReactNative/commit/ab70bc232696139d6b4e7092ec8ecf0ba8378555))
+* **deps:** bump terser from 5.51.2 to 5.51.4 ([#209](https://github.com/appium/VodQAReactNative/issues/209)) ([1b99a4b](https://github.com/appium/VodQAReactNative/commit/1b99a4bbc27449275379ff837dfa0f03566754b9))
+* **deps:** bump ws from 7.5.13 to 7.5.14 ([#211](https://github.com/appium/VodQAReactNative/issues/211)) ([c397e77](https://github.com/appium/VodQAReactNative/commit/c397e77adac0d7074a6bc2b4802f05cfa79ba094))
+
 ## [1.2.37](https://github.com/appium/VodQAReactNative/compare/v1.2.36...v1.2.37) (2026-12-03)
 
 ### Miscellaneous Chores
