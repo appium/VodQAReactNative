@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.40](https://github.com/appium/VodQAReactNative/compare/v1.2.39...v1.2.40) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @babel/preset-env from 7.29.14 to 7.29.17 ([#212](https://github.com/appium/VodQAReactNative/issues/212)) ([9489155](https://github.com/appium/VodQAReactNative/commit/9489155430cfdeb554eb4bd0196bb8145cc2cd96))
+* **deps-dev:** bump @react-native-community/cli from 21.0.0 to 21.1.1 ([#215](https://github.com/appium/VodQAReactNative/issues/215)) ([eb020cd](https://github.com/appium/VodQAReactNative/commit/eb020cd646dc5b9d0b8da086cd07a26078259a60))
+* **ios:** refresh Podfile.lock ([#222](https://github.com/appium/VodQAReactNative/issues/222)) ([7842ab6](https://github.com/appium/VodQAReactNative/commit/7842ab6591ad2d7229c7e77c71d70b2ff999ebef))
+
 ## [1.2.39](https://github.com/appium/VodQAReactNative/compare/v1.2.38...v1.2.39) (2026-12-07)
 
 ### Miscellaneous Chores
