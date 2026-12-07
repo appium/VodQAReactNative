@@ -2,20 +2,22 @@ name: Dependabot Podfile.lock
 
 # Dependabot bumps npm packages but never runs `pod install`, so ios/Podfile.lock drifts.
 # For Dependabot npm PRs that touch a pod-backing package, regenerate the lock and push it
-# to the PR branch.
+# to the PR branch with the built-in GITHUB_TOKEN (no PAT needed).
 #
-# Needs a Dependabot secret PODFILE_PUSH_TOKEN (fine-grained PAT or GitHub App token with
-# `contents: write` on this repo). A push made with it re-triggers the other workflows.
+# Runs on `pull_request_target`, so the workflow file comes from the base branch and the
+# token can write. The PR code is only checked out and run in `resolve`, which has a
+# read-only token; `commit` has the write token and only copies one file.
+# A push made with GITHUB_TOKEN does not trigger other workflows, so CI is not re-run
+# on the lock-only commit (the iOS build job runs `pod install` itself anyway).
 
 on:
-  pull_request:
+  pull_request_target:
     branches: [master]
     paths:
       - package.json
       - package-lock.json
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: dependabot-podfile-lock-${{ github.event.pull_request.number }}
@@ -24,11 +26,19 @@ concurrency:
 jobs:
   detect:
     name: Detect pod-backing package changes
-    if: github.actor == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       changed: ${{ steps.detect.outputs.changed }}
+    env:
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      # Base branch: the script and the Podfile.lock list come from trusted code
       - name: Checkout code
         uses: actions/checkout@v7
         with:
@@ -39,29 +49,31 @@ jobs:
         with:
           node-version: 'lts/*'
 
-      - name: Compare pod-backing packages with the base branch
+      # Only the PR's package-lock.json is read, as data
+      - name: Compare pod-backing packages with the PR
         id: detect
-        env:
-          BASE_REF: ${{ github.base_ref }}
         run: |
-          git fetch --depth=1 origin "$BASE_REF"
-          git show "origin/$BASE_REF:package-lock.json" > "$RUNNER_TEMP/base-package-lock.json"
+          git fetch --depth=1 origin "$HEAD_SHA"
+          git show "$HEAD_SHA:package-lock.json" > "$RUNNER_TEMP/head-package-lock.json"
           changed=$(node .github/scripts/pod-packages-changed.mjs \
-            "$RUNNER_TEMP/base-package-lock.json" package-lock.json ios/Podfile.lock)
+            package-lock.json "$RUNNER_TEMP/head-package-lock.json" ios/Podfile.lock)
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
-  # Runs the bumped (untrusted) packages' code; deliberately has no write token.
+  # Runs the bumped (untrusted) packages' code; deliberately read-only
   resolve:
     name: Resolve Podfile.lock
     needs: detect
     if: needs.detect.outputs.changed == 'true'
     runs-on: macos-15
+    permissions:
+      contents: read
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
     steps:
-      - name: Checkout code
+      - name: Checkout PR code
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
       - name: Setup Node.js
@@ -107,29 +119,22 @@ jobs:
           path: ios/Podfile.lock
           retention-days: 1
 
-  # Has the push token; runs no code from the PR, only copies one file.
+  # Has the write token; runs no code from the PR, only copies one file
   commit:
     name: Commit Podfile.lock
     needs: resolve
     if: needs.resolve.outputs.changed == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
-      PUSH_TOKEN: ${{ secrets.PODFILE_PUSH_TOKEN }}
       HEAD_REF: ${{ github.head_ref }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - name: Require the push token
-        run: |
-          if [ -z "$PUSH_TOKEN" ]; then
-            echo "::error::Dependabot secret PODFILE_PUSH_TOKEN is not set; cannot push the refreshed Podfile.lock."
-            exit 1
-          fi
-
       - name: Checkout PR branch
         uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
-          token: ${{ secrets.PODFILE_PUSH_TOKEN }}
 
       - name: Make sure the branch has not moved since the lock was resolved
         run: |
