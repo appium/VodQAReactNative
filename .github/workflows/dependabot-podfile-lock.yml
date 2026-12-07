@@ -1,0 +1,156 @@
+name: Dependabot Podfile.lock
+
+# Dependabot bumps npm packages but never runs `pod install`, so ios/Podfile.lock drifts.
+# For Dependabot npm PRs that touch a pod-backing package, regenerate the lock and push it
+# to the PR branch.
+#
+# Needs a Dependabot secret PODFILE_PUSH_TOKEN (fine-grained PAT or GitHub App token with
+# `contents: write` on this repo). A push made with it re-triggers the other workflows.
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - package.json
+      - package-lock.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependabot-podfile-lock-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  detect:
+    name: Detect pod-backing package changes
+    if: github.actor == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.detect.outputs.changed }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+
+      - name: Compare pod-backing packages with the base branch
+        id: detect
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          git show "origin/$BASE_REF:package-lock.json" > "$RUNNER_TEMP/base-package-lock.json"
+          changed=$(node .github/scripts/pod-packages-changed.mjs \
+            "$RUNNER_TEMP/base-package-lock.json" package-lock.json ios/Podfile.lock)
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+  # Runs the bumped (untrusted) packages' code; deliberately has no write token.
+  resolve:
+    name: Resolve Podfile.lock
+    needs: detect
+    if: needs.detect.outputs.changed == 'true'
+    runs-on: macos-15
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 'lts/*'
+          check-latest: true
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Install iOS dependencies
+        working-directory: ios
+        run: bundle exec pod install
+
+      - name: Check what changed
+        id: diff
+        run: |
+          # Only the lock may change (ios/Pods is git-ignored)
+          unexpected=$(git status --porcelain | grep -v ' ios/Podfile.lock$' || true)
+          if [ -n "$unexpected" ]; then
+            echo "::error::pod install changed unexpected files:"$'\n'"$unexpected"
+            exit 1
+          fi
+          if git diff --quiet ios/Podfile.lock; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload Podfile.lock
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: podfile-lock
+          path: ios/Podfile.lock
+          retention-days: 1
+
+  # Has the push token; runs no code from the PR, only copies one file.
+  commit:
+    name: Commit Podfile.lock
+    needs: resolve
+    if: needs.resolve.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    env:
+      PUSH_TOKEN: ${{ secrets.PODFILE_PUSH_TOKEN }}
+      HEAD_REF: ${{ github.head_ref }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Require the push token
+        run: |
+          if [ -z "$PUSH_TOKEN" ]; then
+            echo "::error::Dependabot secret PODFILE_PUSH_TOKEN is not set; cannot push the refreshed Podfile.lock."
+            exit 1
+          fi
+
+      - name: Checkout PR branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.PODFILE_PUSH_TOKEN }}
+
+      - name: Make sure the branch has not moved since the lock was resolved
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ]; then
+            echo "::warning::$HEAD_REF moved after this run started; a newer run will handle it."
+            echo "STALE=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Download Podfile.lock
+        if: env.STALE != 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: podfile-lock
+          path: ${{ runner.temp }}/podfile-lock
+
+      - name: Commit and push
+        if: env.STALE != 'true'
+        run: |
+          cp "$RUNNER_TEMP/podfile-lock/Podfile.lock" ios/Podfile.lock
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ios/Podfile.lock
+          git commit -m 'chore(deps): refresh Podfile.lock'
+          git push origin "HEAD:$HEAD_REF"
