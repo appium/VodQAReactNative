@@ -9,6 +9,9 @@ name: Dependabot Podfile.lock
 # read-only token; `commit` has the write token and only copies one file.
 # A push made with GITHUB_TOKEN does not trigger other workflows, so CI is not re-run
 # on the lock-only commit (the iOS build job runs `pod install` itself anyway).
+#
+# GitHub blocks `pull_request_target` by default in public repos: this workflow needs an
+# Actions policy allowing that event for this file (Settings > Actions > Policies).
 
 on:
   pull_request_target:
@@ -76,12 +79,13 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
+      # No dependency caches here: pull_request_target runs share the default branch's cache
+      # scope, so a cache written by this job could be restored by master workflows.
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
           check-latest: true
-          cache: 'npm'
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -90,7 +94,9 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
-          bundler-cache: true
+
+      - name: Install Ruby dependencies
+        run: bundle install
 
       - name: Install iOS dependencies
         working-directory: ios
