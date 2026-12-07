@@ -43,7 +43,7 @@
     "@appium/oxc-config": "^2.0.1",
     "@appium/semantic-release-config": "^2.0.0",
     "@babel/core": "^7.29.17",
-    "@babel/preset-env": "^7.29.14",
+    "@babel/preset-env": "^7.29.17",
     "@babel/runtime": "^7.29.17",
     "@react-native-community/cli": "21.1.1",
     "@react-native-community/cli-platform-android": "21.0.0",
