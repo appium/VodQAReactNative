@@ -1,6 +1,6 @@
 {
   "name": "VodQAReactNative",
-  "version": "1.2.38",
+  "version": "1.2.39",
   "private": true,
   "scripts": {
     "android": "react-native run-android",

@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.39](https://github.com/appium/VodQAReactNative/compare/v1.2.38...v1.2.39) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @appium/oxc-config from 1.1.3 to 2.0.1 ([#218](https://github.com/appium/VodQAReactNative/issues/218)) ([4a0b033](https://github.com/appium/VodQAReactNative/commit/4a0b033ab3db31306d3d8514ccc7aa55fff85a93))
+* **deps-dev:** bump @babel/core from 7.29.13 to 7.29.17 ([#220](https://github.com/appium/VodQAReactNative/issues/220)) ([df6abaf](https://github.com/appium/VodQAReactNative/commit/df6abaf9294552154f43e3150d525ae8550199f9))
+* **deps-dev:** bump @babel/runtime from 7.29.16 to 7.29.17 ([#221](https://github.com/appium/VodQAReactNative/issues/221)) ([565841c](https://github.com/appium/VodQAReactNative/commit/565841cf05d9a0f66f1efca343306bc4159d68b6))
+* **deps-dev:** bump @react-native-community/cli-platform-ios ([#219](https://github.com/appium/VodQAReactNative/issues/219)) ([9119c66](https://github.com/appium/VodQAReactNative/commit/9119c66b9e8588d6c1bb9b020d14afc4dc9cfc53))
+* **deps-dev:** bump @types/react from 19.3.0 to 19.3.3 ([#213](https://github.com/appium/VodQAReactNative/issues/213)) ([37ea7d7](https://github.com/appium/VodQAReactNative/commit/37ea7d78129fb99e97320e6c643132a625e9a38f))
+* **deps:** bump @react-native-picker/picker from 2.11.5 to 2.13.1 ([#216](https://github.com/appium/VodQAReactNative/issues/216)) ([da4c1a4](https://github.com/appium/VodQAReactNative/commit/da4c1a4c69395bf5f181dee9fbdd71ba96b594fc))
+* **deps:** bump react-native-gesture-handler from 3.5.0 to 3.5.1 ([#217](https://github.com/appium/VodQAReactNative/issues/217)) ([bc82da6](https://github.com/appium/VodQAReactNative/commit/bc82da6bb05555ff0958cf09d485915234e36fef))
+
 ## [1.2.38](https://github.com/appium/VodQAReactNative/compare/v1.2.37...v1.2.38) (2026-12-04)
 
 ### Miscellaneous Chores
