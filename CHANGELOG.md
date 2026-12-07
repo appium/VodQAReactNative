@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.41](https://github.com/appium/VodQAReactNative/compare/v1.2.40...v1.2.41) (2026-12-07)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @react-native-community/cli-platform-android ([#214](https://github.com/appium/VodQAReactNative/issues/214)) ([0cb8363](https://github.com/appium/VodQAReactNative/commit/0cb836376e99c10cf931c38e4c0e57c0889a0d3e))
+* **ios:** regenerate Podfile.lock with the bundled CocoaPods ([#224](https://github.com/appium/VodQAReactNative/issues/224)) ([c149caa](https://github.com/appium/VodQAReactNative/commit/c149caa2ddc1984ae513817738ee126e68a5eb39))
+
 ## [1.2.40](https://github.com/appium/VodQAReactNative/compare/v1.2.39...v1.2.40) (2026-12-07)
 
 ### Miscellaneous Chores
