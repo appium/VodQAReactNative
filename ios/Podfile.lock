@@ -1883,7 +1883,7 @@ PODS:
     - React-utils (= 0.88.1)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.88.1)
-  - RNCPicker (2.13.1):
+  - RNCPicker (2.13.4):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2353,7 +2353,7 @@ SPEC CHECKSUMS:
   ReactCodegen: 3840312f5071bb6b953b35a029c5c6dcf06b435e
   ReactCommon: b63ce798b898ed77c6cfdeb80b18080161f52ed5
   ReactNativeDependencies: a5164c3ebbe90d992022b5d9cbabbf770a6d7d05
-  RNCPicker: 32dda5aebb36e1f6d454428b85e45c2bafd79159
+  RNCPicker: 121fc24c8716b7572b8d3f5e0f3120381db86f87
   RNGestureHandler: d876bfb330b845e146eb1ac19bd191bbef439d15
   RNScreens: 18f97792774f5a95f9fccd4f9d39573cac31ccb4
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
