@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.42](https://github.com/appium/VodQAReactNative/compare/v1.2.41...v1.2.42) (2026-12-14)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @appium/oxc-config from 2.0.1 to 2.0.2 ([#231](https://github.com/appium/VodQAReactNative/issues/231)) ([56438b4](https://github.com/appium/VodQAReactNative/commit/56438b453cdd87eff10f785c551b8f21b1dca4d7))
+* **deps-dev:** bump @react-native-community/cli-platform-ios ([#225](https://github.com/appium/VodQAReactNative/issues/225)) ([e6a60ff](https://github.com/appium/VodQAReactNative/commit/e6a60fffc9a1996726e16033ed2db1e510559215))
+* **deps:** bump @react-native-picker/picker from 2.13.1 to 2.13.4 ([#232](https://github.com/appium/VodQAReactNative/issues/232)) ([8a577dc](https://github.com/appium/VodQAReactNative/commit/8a577dc2dddb8ce955e49e7553e4a893ab0a2494))
+* **deps:** bump @react-navigation/native from 7.5.2 to 7.5.3 ([#226](https://github.com/appium/VodQAReactNative/issues/226)) ([78ac286](https://github.com/appium/VodQAReactNative/commit/78ac286cb16b78decb78f0fa352476985cb759f3))
+* **deps:** bump react-native-image-viewing from 0.2.2 to 0.3.0 ([#227](https://github.com/appium/VodQAReactNative/issues/227)) ([3e46113](https://github.com/appium/VodQAReactNative/commit/3e46113b69c31b357c2069187574c1873e680e91))
+* **deps:** bump react-native-screens from 4.30.1 to 4.31.0 ([#229](https://github.com/appium/VodQAReactNative/issues/229)) ([c71991b](https://github.com/appium/VodQAReactNative/commit/c71991be029ab5da577337b998302141a2de63cc))
+
 ## [1.2.41](https://github.com/appium/VodQAReactNative/compare/v1.2.40...v1.2.41) (2026-12-07)
 
 ### Miscellaneous Chores
