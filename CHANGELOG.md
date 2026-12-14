@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.43](https://github.com/appium/VodQAReactNative/compare/v1.2.42...v1.2.43) (2026-12-14)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @react-native-community/cli from 21.1.1 to 21.1.2 ([#230](https://github.com/appium/VodQAReactNative/issues/230)) ([dfb5d13](https://github.com/appium/VodQAReactNative/commit/dfb5d13dbb5dfe27e495b5f2822b6d9268b1f42e))
+* **deps:** bump @react-navigation/stack from 7.12.2 to 7.12.3 ([#228](https://github.com/appium/VodQAReactNative/issues/228)) ([9baba36](https://github.com/appium/VodQAReactNative/commit/9baba3660de505970fdc2e5524815762ad7a702d))
+
 ## [1.2.42](https://github.com/appium/VodQAReactNative/compare/v1.2.41...v1.2.42) (2026-12-14)
 
 ### Miscellaneous Chores
