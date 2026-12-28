@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.45](https://github.com/appium/VodQAReactNative/compare/v1.2.44...v1.2.45) (2026-12-28)
+
+### Miscellaneous Chores
+
+* **deps:** bump @react-navigation/native from 7.5.3 to 7.5.5 ([#240](https://github.com/appium/VodQAReactNative/issues/240)) ([55d80c1](https://github.com/appium/VodQAReactNative/commit/55d80c16543f52e3cf78165fe34f7c70ca7fb448))
+
 ## [1.2.44](https://github.com/appium/VodQAReactNative/compare/v1.2.43...v1.2.44) (2026-12-28)
 
 ### Miscellaneous Chores
