@@ -1468,7 +1468,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-webview (14.0.1):
+  - react-native-webview (17.2.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2315,7 +2315,7 @@ SPEC CHECKSUMS:
   React-mutationobservernativemodule: b97a67c29f724d18a92379e7390f24350acb433a
   react-native-safe-area-context: 56700b839169ce88ffcec68c40447916fe512462
   react-native-slider: 5f655882a4ec96c21d705abb305419c257a2f12b
-  react-native-webview: 3a3d1fd130d39e4dcabeebe89e6b245478ee177e
+  react-native-webview: 35f984c7d711705d27b3f9005a170390b0d47ac2
   React-NativeModulesApple: 8cfb2f308f48c48068c96b932e7f0e4297c23342
   React-networking: 3325cf73ecbdaacab0da91260b094baf36061a56
   React-oscompat: a776760fdfa152e12114f8c30d833963daac27e1
