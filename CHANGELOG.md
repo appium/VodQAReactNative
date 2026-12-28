@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.44](https://github.com/appium/VodQAReactNative/compare/v1.2.43...v1.2.44) (2026-12-28)
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @babel/runtime from 7.29.17 to 7.29.20 ([#235](https://github.com/appium/VodQAReactNative/issues/235)) ([4a25b81](https://github.com/appium/VodQAReactNative/commit/4a25b81a990de1770965887fd47be244c1978219))
+* **deps-dev:** bump @react-native-community/cli-platform-android ([#233](https://github.com/appium/VodQAReactNative/issues/233)) ([b2c6d7e](https://github.com/appium/VodQAReactNative/commit/b2c6d7ec2064c046a42870501be349a2b8349429))
+* **deps-dev:** bump @types/react from 19.3.3 to 19.3.4 ([#237](https://github.com/appium/VodQAReactNative/issues/237)) ([55d5719](https://github.com/appium/VodQAReactNative/commit/55d5719eb285661186f3593efc4f62e4d770fa1e))
+
 ## [1.2.43](https://github.com/appium/VodQAReactNative/compare/v1.2.42...v1.2.43) (2026-12-14)
 
 ### Miscellaneous Chores
