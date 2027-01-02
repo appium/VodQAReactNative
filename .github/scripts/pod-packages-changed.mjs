@@ -12,7 +12,7 @@ import {pathToFileURL} from 'node:url';
 async function getPodPackages(podfileLockPath) {
   const podfileLock = await readFile(podfileLockPath, 'utf8');
   return new Set(
-    [...podfileLock.matchAll(/\.\.\/node_modules\/((?:@[^/"]+\/)?[^/"]+)/g)].map((m) => m[1]),
+    [...podfileLock.matchAll(/\.\.\/node_modules\/((?:@[^/"'`)\s]+\/)?[^/"'`)\s]+)/g)].map((m) => m[1]),
   );
 }
 
